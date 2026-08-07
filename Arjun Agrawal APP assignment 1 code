@@ -1,0 +1,77 @@
+class books:
+    def __init__(self, book_id, book_name, numberofcopies):
+        self.book_id = book_id
+        self.book_name = book_name
+        self.numberofcopies = numberofcopies
+        self.available = True
+class Patron:
+    def __init__(self, patron_id, patron_name):
+        self.patron_id = patron_id
+        self.patron_name = patron_name
+        self.borrowed_books = []
+class Library:
+    def __init__(self):
+        self.books = {}
+        self.patrons = {}
+        
+    def add_book(self):
+        book_id = input("Enter book id: ")
+        book_name = input("Enter book name: ")
+        self.books[book_id] = {"Name: ", book_name, "Status: Available"}
+        print("Book added successfully")
+            
+    def register(self):
+        patron_id = input("Enter the Patron ID: ")
+        patron_name = input("Enter the patron name: ")
+        self.patrons[patron_id] = patron_name
+        print("Patron Registered Successfully!")
+            
+    def borrow(self):
+        book_id = input("Enter Book ID: ")
+        if book_id in self.books and self.books[book_id]["status"] == "Available":
+            self.books[book_id]["status"] = "Borrowed"
+            print("Book Borrowed Successfully")
+        else:
+            print("Book Not Available")
+        
+    def return_book(self):
+        book_id = input("Enter BOOK ID: ")
+        if book_id in self.books:
+            self.books[book_id]["status"] = "Available"
+            print("Book Returned Successfully")
+        else:
+            print("Book Not Found")
+
+    def display(self):
+        for book_id, book in self.books.items():
+            print(book_id, "-", book["name"], "-", book["status"])
+
+        for patron_id, patron_name in self.patrons.items():
+            print(patron_id, "-", patron_name)
+            
+lib = Library()
+while True:
+    print("1. Add Books")
+    print("2. Register Patron")
+    print("3. Borrow Books")
+    print("4. Return Books")
+    print("5. Display")
+    print("6. Exit")
+    
+    choice = input("Enter your choice: ")
+    
+    if choice == '1':
+        lib.add_book()
+    elif choice == '2':
+        lib.register()
+    elif choice == '3':
+        lib.borrow()
+    elif choice == '4':
+        lib.return_book()
+    elif choice == '5':
+        lib.display()
+    elif choice == '6':
+        print("Thank You!")
+    else:
+        print("Invalid choice!")
+        
