@@ -1,3 +1,4 @@
+# Decorator
 def decorate(func):
     def wrapper(*args):
         print("***************")
@@ -11,14 +12,21 @@ class Report:
         self.title = title
         self.content = []
 
-
+    # Class Method
     @classmethod
     def sample_report(cls):
-        obj = cls("Student Report")
-        obj.content.append("Name: Rahul")
-        obj.content.append("Marks: 85")
+        title = input("Enter Report Title: ")
+        obj = cls(title)
+
+        n = int(input("How many details do you want to enter? "))
+
+        for i in range(n):
+            detail = input("Enter detail: ")
+            obj.content.append(detail)
+
         return obj
 
+    # Magic Method
     def __str__(self):
         return self.title + "\n" + "\n".join(self.content)
 
@@ -29,8 +37,10 @@ class Display:
     @decorate
     def show(report):
         print(report)
+
+
+# Main
 r = Report.sample_report()
-r.content.append("Grade: A")
 
 Display.show(r)
 
