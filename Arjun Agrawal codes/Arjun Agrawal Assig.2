@@ -1,0 +1,37 @@
+def decorate(func):
+    def wrapper(*args):
+        print("***************")
+        func(*args)
+        print("***************")
+    return wrapper
+
+
+class Report:
+    def __init__(self, title):
+        self.title = title
+        self.content = []
+
+
+    @classmethod
+    def sample_report(cls):
+        obj = cls("Student Report")
+        obj.content.append("Name: Rahul")
+        obj.content.append("Marks: 85")
+        return obj
+
+    def __str__(self):
+        return self.title + "\n" + "\n".join(self.content)
+
+
+class Display:
+
+    @staticmethod
+    @decorate
+    def show(report):
+        print(report)
+r = Report.sample_report()
+r.content.append("Grade: A")
+
+Display.show(r)
+
+print("Total Items:", len(r.content))
