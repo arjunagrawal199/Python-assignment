@@ -1,0 +1,38 @@
+# Strategy Classes
+class CreditCard:
+    def pay(self, amount):
+        print("Payment of", amount, "done using Credit Card")
+
+class UPI:
+    def pay(self, amount):
+        print("Payment of", amount, "done using UPI")
+
+
+# Context Class
+class PaymentProcessor:
+    def __init__(self, method):
+        self.method = method
+
+    def payment(self, amount):
+        self.method.pay(amount)
+
+
+# Main Program
+amount = int(input("Enter payment amount: "))
+
+print("Select Payment Method")
+print("1. Credit Card")
+print("2. UPI")
+
+choice = int(input("Enter your choice: "))
+
+if choice == 1:
+    method = CreditCard()
+elif choice == 2:
+    method = UPI()
+else:
+    print("Invalid Choice")
+    exit()
+
+processor = PaymentProcessor(method)
+processor.payment(amount)
